@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Amisha@123
+      POSTGRES_DB: airman_db
+    ports:
+      - "5432:5432"
+
+  skynet:
+    build: ./skynet
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  maverick:
+    build: ./maverick
+    ports:
+      - "8000:8000"
